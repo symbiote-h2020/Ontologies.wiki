@@ -1,6 +1,8 @@
 **This document is currently under construction.**
-
 ***
+
+# Semantic Interoperability and Information Models in symbIoTe
+
 symbIoTe is a framework that allows finding and accessing IoT resources across multiple heterogeneous IoT platforms. Unlike other frameworks and systems, symbIoTe does not require the platforms to adapt to a static predefined model but gives platform owners more freedom to choose the model used for describing their resources and data. For this, symbIoTe uses an approach to semantic interoperability called Core Information Model with Extensions as defined in [this paper](https://link.springer.com/chapter/10.1007/978-3-319-56877-5_1). 
 
 According to this approach, each platform has to provide a Platform-Specific Information Model (PIM) used to describe its advertised resources. To ensure basic interoperability between platforms out-of-the-box, each PIM must be an extension of the Core Information Model (CIM). The CIM is an abstract model defining common concepts, relations and properties in the domains sensing, actuation and services. 
