@@ -1,4 +1,4 @@
-The BIM comes with with 825 predefined units of measurements. Most of them are come from the imported [Ontology for Quantity Kinds and Units](https://www.w3.org/2005/Incubator/ssn/ssnx/qu/qu-rec20.html). The following figure shows how the QU ontology is aligned with CIM together with the units of measurement added by symbIoTe as well as some units defined by QU that are used in the use cases.
+The BIM comes with 825 predefined units of measurements. Most of them are come from the imported [Ontology for Quantity Kinds and Units](https://www.w3.org/2005/Incubator/ssn/ssnx/qu/qu-rec20.html). The following figure shows how the QU ontology is aligned with CIM together with the units of measurement added by symbIoTe as well as some units defined by QU that are used in the use cases.
 
 ![](https://github.com/symbiote-h2020/Ontologies/raw/master/v2.2.0/figures/Best%20Practice%20Information%20Model%20v2.2.0%20-%20Units.png)
 
