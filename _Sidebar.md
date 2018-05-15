@@ -9,4 +9,5 @@
     * [Add Unit of Measurement](Add-Unit-of-Measurement)
     * [Add (physical) Property](Add-(physical)-Property)
     * [Re-use Existing Ontologies](Re-use-Existing-Ontologies)
+  * [Register Resources in Core](Register-Resources-in-Core)
 * [Files & Versioning](Files-&-Versioning)
