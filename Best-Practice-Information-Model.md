@@ -1,4 +1,3 @@
-# Best Practice Information Model (BIM)
 The BIM is a PIM covering all the domains of the symbIoTe use cases, i.e. smart yachting, smart home, smart stadium and smart mobility. Additionally, it defines a broad range of properties and units of measurement based on the [Ontology for Quantity Kinds and Units](https://www.w3.org/2005/Incubator/ssn/ssnx/qu/qu-rec20.html). It is split up into eight smaller ontologies, one per use case domain
 * http://www.symbiote-h2020.eu/ontology/bim/smartmobility
 * http://www.symbiote-h2020.eu/ontology/bim/smartresidence
