@@ -2,6 +2,9 @@ The BIM comes with with 825 predefined units of measurements. Most of them are c
 
 ![](https://github.com/symbiote-h2020/Ontologies/raw/master/v2.2.0/figures/Best%20Practice%20Information%20Model%20v2.2.0%20-%20Units.png)
 
+# Source Files
+The units added by symbIoTe can be found in http://www.symbiote-h2020.eu/ontology/bim/unit and the ones imported from QU ontology in https://www.symbiote-h2020.eu/ontology/bim/qu-align.
+
 # Complete list of units of measurement
 ## Defined by symbIoTe (in namespace http://www.symbiote-h2020.eu/ontology/bim/unit#)
 * beatsPerMinute
