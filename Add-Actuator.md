@@ -54,7 +54,7 @@ lightX a owl:NamedIndividual ;
 	]].
 ```
 
-Most of the time it is also needed to describe the changes an actuator has on its environment (called the effect in symbIoTe). This requires that the PIM contains a model of the environment, e.g. classes like building, floor, room and instances of them linked to each other, that can be used as target feature of interest of an effect. How to create these is described here.
+Most of the time it is also needed to describe the changes an actuator has on its environment (called the effect in symbIoTe). This requires that the PIM contains a model of the environment, e.g. classes like building, floor, room and instances of them linked to each other, that can be used as target feature of interest of an effect. How to create these is described [here](https://github.com/symbiote-h2020/Ontologies/wiki/Add-Feature-Of-Interest).
 
 To do so, we would add the following to the above PIM definition
 ```
