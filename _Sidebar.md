@@ -9,7 +9,6 @@
   * [Smart Stadium](BIM-Smart-Stadium)
 * [Platform-Specific Information Model (PIM)](Platform-Specific-Information-Model)  
   * [Creating a PIM](Creating-a-PIM)
-    * [OWL Requirements](OWL-Requirements)
     * [Add Sensor](Add-Sensor)
     * [Add Actuator](Add-Actuator)
     * [Add Property](Add-Property)
