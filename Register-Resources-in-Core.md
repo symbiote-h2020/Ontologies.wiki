@@ -9,11 +9,27 @@ The idea is straightforward - you register instances of subclasses of core:Resou
 * 'dangling' triples, i.e. triples that are not connected to an instance of core:Resource in any way
 
 # Examples
-
+For better overview, the RDF examples are collapsed. Click the small triangle before the word **RDF** to expand them.
+All examples assume the following prefix declaration is included:
+```
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix core: <http://www.symbiote-h2020.eu/ontology/core#> .
+@prefix bim-unit: <http://www.symbiote-h2020.eu/ontology/bim/unit#> .
+@prefix bim-property: <http://www.symbiote-h2020.eu/ontology/bim/property#> .
+@prefix bim-sm: <http://www.symbiote-h2020.eu/ontology/bim/smartmobility#> .
+@prefix qu-unit: <http://purl.oclc.org/NET/ssnx/qu/unit#> .
+@prefix qu-quantity: <http://purl.oclc.org/NET/ssnx/qu/quantity#> .
+```
 ## Using CIM
 
-### Sensor
+### 1. Sensor
 This examples shows how to register a sensor using only the CIM. The feature of interest (FOI) and the observed property are created inline as blank nodes. Although this is possible, it is highly advised to not do so and rather create a PIM statically defining these entities. Otherwise, when registering multiple sensors with this property, the property will be created two times with different identities, i.e. lots of important semantic is lost.
+<details>
+<summary>RDF</summary>
+
 ```
 :sensorX a owl:NamedIndividual ;
     a core:StationarySensor ;
@@ -31,8 +47,12 @@ This examples shows how to register a sensor using only the CIM. The feature of 
 	geo:lat "37.97153793552019"^^xsd:decimal ;
 	geo:long "23.725662231445312"^^xsd:decimal .
 ```
+</details>
 
-### Actuator without parameter
+### 2. Actuator without parameter
+<details>
+<summary>RDF</summary>
+
 ```
 actuatorX a owl:NamedIndividual ;
     a core:Actuator ;
@@ -57,12 +77,16 @@ actuatorX a owl:NamedIndividual ;
 	geo:lat "37.97153793552019"^^xsd:decimal ;
 	geo:long "23.725662231445312"^^xsd:decimal .
 ```
+</details>
 
-### Actuator with restricted parameter
+### 3. Actuator with restricted parameter
+<details>
+<summary>RDF</summary>
+
 ```
-actuatorX a owl:NamedIndividual ;
+actuatorY a owl:NamedIndividual ;
     a core:Actuator ;
-	core:name "name of actuator X" ;    
+	core:name "name of actuator Y" ;    
 	core:locatedAt :acropolis ;
     core:hasCapability [ 
 		a core:Capability ;
@@ -95,3 +119,120 @@ actuatorX a owl:NamedIndividual ;
 	geo:lat "37.97153793552019"^^xsd:decimal ;
 	geo:long "23.725662231445312"^^xsd:decimal .
 ```
+</details>
+
+### 4. Service
+This service takes a single parameter called `name` and returns as personal greeting (such as 'Hello, Peter') as string.
+<details>
+<summary>RDF</summary>
+
+```
+serviceX a owl:NamedIndividual ;
+    a core:Service ;
+	core:name "greetMe" ;
+	core:hasResultType core:string ;
+	core:hasParameter [
+		core:name "name";
+		core:mandatory "true"^^xsd:boolean ;
+		core:hasDatatype core:string
+	].	
+```
+</details>
+
+## Using PIM/BIM
+
+### 5. Complex objects as parameters/return type 
+In the Smart Mobility use case we register a service for calculating green routes which uses complex objects as parameters and return type. This works the same with any other class defined in a PIM.
+<details>
+<summary>RDF</summary>
+
+```
+calculateGreenRouteService a owl:NamedIndividual ;
+	a core:Service ;
+	core:name "calculateGreenRoute"^^xsd:string ;
+	core:hasParameter [ 
+		a core:Parameter ;
+		core:name "start"^^xsd:string ;
+		core:mandatory "true"^^xsd:boolean ;
+		core:hasDatatype [      
+			a core:ComplexDatatype ;
+			core:basedOnClass core:WGS84Location ;
+			core:hasProperty [ 
+				a core:PrimitiveProperty
+				core:hasDatatype core:decimal ;
+				core:basedOnProperty geo:lat
+			] ;
+			core:hasProperty [ 
+				a core:PrimitiveProperty
+				core:hasDatatype core:decimal ;
+				core:basedOnProperty geo:long
+	]]] ;
+	core:hasParameter [ 
+		a core:Parameter ;
+		core:name "end"^^xsd:string ;
+		core:mandatory "true"^^xsd:boolean ;
+		core:hasDatatype [      
+			a core:ComplexDatatype ;
+			core:basedOnClass core:WGS84Location ;
+			core:hasProperty [ 
+				a core:PrimitiveProperty
+				core:hasDatatype core:decimal ;
+				core:basedOnProperty geo:lat
+			] ;
+			core:hasProperty [ 
+				a core:PrimitiveProperty
+				core:hasDatatype core:decimal ;
+				core:basedOnProperty geo:long
+	]]] ;
+	core:hasParameter [ 
+		a core:Parameter ;
+		core:name "MovementType" ;
+		core:mandatory "false"^^xsd:boolean ;
+		core:hasDatatype core:string ;
+		core:hasRestriction [ 
+			a core:InstanceOfRestriction ;
+			core:onlyInstancesOfClass bim-sm:MovementType ;
+			core:valueProperty core:name
+	]] ;
+	core:hasReturnType [ 
+		a core:ComplexDatatype ;
+		core:basedOnClass bim-sm:Waypoint ;
+		core:hasProperty [ 
+			a core:PrimitiveProperty
+			core:hasDatatype core:decimal ;
+			core:basedOnProperty geo:lat
+		] ;
+		core:hasProperty [ 
+			a core:PrimitiveProperty
+			core:hasDatatype core:decimal ;
+			core:basedOnProperty geo:long
+		] ;
+		core:hasProperty [ 
+			a core:PrimitiveProperty
+			core:hasDatatype core:string ;
+			core:basedOnProperty bim-sm:hint
+	]] .
+```
+</details>
+
+### 6. Re-using properties from BIM
+When re-using the BIM (or at least the property ontology), we can modify Example 1 to re-use an existing property. Changes are indicated in bold.
+
+To check if the property your need is already provided in the BIM check the [list of properties](https://github.com/symbiote-h2020/Ontologies/wiki/BIM-Properties).
+<details>
+<summary>RDF</summary>
+
+<pre>
+:sensorX a owl:NamedIndividual ;
+    a core:StationarySensor ;
+	core:name "name of sensor X" ;
+	core:hasFeatureOfInterest :acropolis ;
+	core:locatedAt :acropolis ;
+	<b>core:observesProperty qu-quantity:humidity</b> .
+	
+:acropolis a core:WGS84Location ;
+	a core:FeatureOfInterest ;
+	core:name "Acropolis of Athens" ;
+	geo:lat "37.97153793552019"^^xsd:decimal ;
+	geo:long "23.725662231445312"^^xsd:decimal .
+</pre>
