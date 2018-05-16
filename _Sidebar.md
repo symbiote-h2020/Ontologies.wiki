@@ -14,6 +14,7 @@
     * [Add Property](Add-Property)
     * [Add Unit of Measurement](Add-Unit-of-Measurement)
     * [Add (physical) Property](Add-(physical)-Property)
+    * [Add Feature Of Interest](Add-Feature-Of-Interest)
     * [Re-use Existing Ontologies](Re-use-Existing-Ontologies)
 * [Register Resources in Core](Register-Resources-in-Core)
 * [Files & Versioning](Files-&-Versioning)
