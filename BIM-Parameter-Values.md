@@ -9,4 +9,4 @@ A capability/service as defined in CIM can have multiple parameters. There are t
 * via a service providing the requested values --> `ServiceLookupInfo`
 
 # Source Files
-The latest version of the ontology is available under https://github.com/symbiote-h2020/Ontologies/raw/master/v2.2.0/bim-parametervalues-v2.2.0.ttl
+The latest version of the ontology is available under http://www.symbiote-h2020.eu/ontology/bim/parametervalues.
