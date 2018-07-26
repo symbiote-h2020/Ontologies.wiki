@@ -14,7 +14,7 @@ This examples hows a minimal valid PIM. When using it, you show change the URI f
 	rdfs:comment "Some more detailed description of the model and/or the platform"@en .
 ```
 ## Exposure Info
-ExposureInfo allows to specify which classes of the PIM are exposed to the outside world via the ResourceAccessProxy (RAP). It is optional but if not specified, all classes (even from all the imported ontologies) are exposed. Therefore, it is recommended to define it in a PIM. The ExposureInfo object can have 5 types of properties
+By default, all subclasses of core:Resource of a PIM (including all imports recursively) are exposed to the outside world by the ResourceAccessProxy (RAP). ExposureInfo allows to further specify which of these classes shall be exposed. It is optional but if not specified, all classes (even from all the imported ontologies) are exposed. Therefore, it is recommended to define it in a PIM. The ExposureInfo object can have 5 types of properties
 * _includeNamespace [0..n]_
 * _excludeNamespace [0..n]_
 * _includeClass [0..n]_
